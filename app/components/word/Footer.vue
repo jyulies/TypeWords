@@ -162,7 +162,8 @@ const showSkipStep = computed(() => flowDisplay.value.showSkipStep)
 <style scoped lang="scss">
 .footer {
   flex-shrink: 0;
-  width: var(--toolbar-width);
+  width: min(var(--toolbar-width), 100%);
+  max-width: 48rem;
   position: relative;
   z-index: 20; // 提高z-index确保在最上方
 
@@ -195,11 +196,12 @@ const showSkipStep = computed(() => flowDisplay.value.showSkipStep)
   }
 
   .progress-wrap {
-    width: var(--toolbar-width);
+    width: 100%;
     transition: bottom 0.3s ease;
     padding: 0 0.6rem;
     box-sizing: border-box;
-    position: fixed;
+    position: absolute;
+    left: 0;
     bottom: 1rem;
     z-index: 1; // 确保进度条也在最上方
   }

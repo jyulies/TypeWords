@@ -656,8 +656,12 @@ useEvents([
 }
 
 .practice-word {
-  @apply h-full flex flex-col justify-between items-center relative text-2xl;
-  width: var(--toolbar-width);
+  @apply flex flex-col items-center relative text-2xl;
+  width: min(var(--toolbar-width), 100%);
+  max-width: 48rem;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
+  min-height: 100%;
 }
 
 @media (max-width: 768px) {

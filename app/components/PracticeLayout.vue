@@ -3,143 +3,154 @@ import { useSettingStore } from '@/core/stores/setting'
 
 const settingStore = useSettingStore()
 defineProps<{
-  panelLeft: string
+  panelLeft?: string
 }>()
 </script>
 
 <template>
-  <div class="flex justify-center relative" :class="!settingStore.showToolbar && 'footer-hide'">
-    <div class="wrap" id="PracticeArea">
-      <slot name="practice"></slot>
+  <div
+    class="practice-layout flex w-full h-screen overflow-hidden relative"
+    :class="[!settingStore.showToolbar && 'footer-hide', settingStore.showPanel && 'panel-open']"
+  >
+    <div class="practice-main flex-1 min-w-0 h-full relative flex flex-col items-center">
+      <div class="wrap w-full flex-1 overflow-y-auto flex justify-center" id="PracticeArea">
+        <slot name="practice"></slot>
+      </div>
+      <div class="footer-wrap">
+        <slot name="footer"></slot>
+      </div>
     </div>
+
     <div
       class="panel-wrap"
-      :style="{ left: panelLeft }"
       :class="{ 'has-panel': settingStore.showPanel }"
       @click.self="settingStore.showPanel = false"
     >
       <slot name="panel"></slot>
     </div>
-    <div class="footer-wrap">
-      <slot name="footer"></slot>
-    </div>
   </div>
 </template>
 
 <style scoped lang="scss">
-.wrap {
+.practice-main {
   transition: all var(--anim-time);
 }
 
+.wrap {
+  transition: all var(--anim-time);
+  padding-bottom: 8.5rem;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+}
+
 .footer-hide {
+  .wrap {
+    padding-bottom: 2rem;
+  }
   .footer-wrap {
-    bottom: -6rem;
+    transform: translateY(120%);
+    opacity: 0;
+    pointer-events: none;
   }
 }
 
 .footer-wrap {
-  position: fixed;
+  position: absolute;
+  left: 0;
+  right: 0;
   bottom: calc(env(safe-area-inset-bottom, 0px));
+  display: flex;
+  justify-content: center;
+  padding: 1.4rem 1rem 0.4rem;
+  background: linear-gradient(to top, var(--color-primary) 72%, transparent);
   transition: all var(--anim-time);
-  z-index: 999;
+  z-index: 20;
+  pointer-events: none;
+
+  > :deep(*) {
+    pointer-events: auto;
+    max-width: 100%;
+  }
 }
 
+/* 桌面端 (>=1024px)：真正并排停靠在右侧，不遮挡、不模糊主练习区 */
 .panel-wrap {
-  position: fixed;
-  top: 0.8rem;
-  z-index: 1;
-  height: calc(100vh - 1.8rem);
+  flex-shrink: 0;
+  width: 0;
+  height: calc(100vh - 1.6rem);
+  margin: 0.8rem 0;
+  overflow: hidden;
+  transition: width 0.25s ease, margin 0.25s ease;
+  z-index: 30;
+
+  &.has-panel {
+    width: clamp(17.5rem, 23vw, 22rem);
+    margin: 0.8rem 0.8rem 0.8rem 0;
+  }
+
+  :deep(.panel) {
+    width: 100%;
+    height: 100%;
+  }
 }
 
-@media (max-width: 1439px) {
+/* 平板及移动端 (<1024px)：右侧抽屉/弹窗 */
+@media (max-width: 1023px) {
   .panel-wrap {
     position: fixed;
     top: 0;
-    left: 0 !important;
-    right: 0 !important;
+    left: 0;
+    right: 0;
     bottom: 0;
+    width: 100vw !important;
     height: 100vh;
+    margin: 0 !important;
     z-index: 1000;
     display: flex;
     align-items: stretch;
     justify-content: flex-end;
     padding: 0.8rem;
     box-sizing: border-box;
-
-    // 当面板未显示时，禁用指针事件
     pointer-events: none;
 
-    // 只有当面板显示时才添加轻量背景蒙版并启用指针事件
     &.has-panel {
-      background: rgba(0, 0, 0, 0.25);
-      backdrop-filter: blur(2px);
+      background: rgba(0, 0, 0, 0.35);
       pointer-events: auto;
+    }
+
+    :deep(.panel) {
+      width: min(22rem, 88vw);
+      height: 100%;
     }
   }
 }
 
 @media (max-width: 768px) {
+  .wrap {
+    padding: 0 0.75rem 7.5rem;
+  }
+
   .panel-wrap {
     align-items: center;
     justify-content: center;
     padding: 1rem;
+
+    :deep(.panel) {
+      width: 90vw;
+      max-width: 400px;
+      height: auto;
+      max-height: 88vh;
+    }
   }
 }
 
-
-@media (max-width: 768px) {
-  .wrap {
-    height: calc(100vh - 6rem);
-    width: 100vw;
-    padding: 0 1rem;
-    box-sizing: border-box;
-  }
-
-  .footer-hide {
-    .wrap {
-      height: calc(100vh - 2rem) !important;
-    }
-
-    .footer-wrap {
-      bottom: calc(-8rem + env(safe-area-inset-bottom, 0px));
-    }
-  }
-
-  .footer-wrap {
-    bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
-    left: 0.5rem;
-    right: 0.5rem;
-    width: auto;
-  }
-}
-
-// 超小屏幕适配
 @media (max-width: 480px) {
   .wrap {
-    height: calc(100vh - 5rem);
-    padding: 0 0.5rem;
-  }
-
-  .footer-hide {
-    .wrap {
-      height: calc(100vh - 1.5rem) !important;
-    }
-
-    .footer-wrap {
-      bottom: calc(-7rem + env(safe-area-inset-bottom, 0px));
-    }
-  }
-
-  .footer-wrap {
-    bottom: calc(0.3rem + env(safe-area-inset-bottom, 0px));
-    left: 0.3rem;
-    right: 0.3rem;
+    padding: 0 0.5rem 7rem;
   }
 
   .panel-wrap {
     padding: 0.5rem;
-    left: 0 !important;
-    right: 0 !important;
   }
 }
 </style>
