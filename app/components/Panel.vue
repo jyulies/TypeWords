@@ -14,8 +14,8 @@ provide(
 <template>
   <Transition name="fade">
     <div class="panel anim" v-bind="$attrs" v-show="settingStore.showPanel">
-      <header class="flex justify-between items-center py-3 px-space">
-        <div class="color-main">
+      <header class="flex justify-between items-center gap-2 py-3 px-space">
+        <div class="color-main flex-1 min-w-0">
           <slot name="title"></slot>
         </div>
         <Close

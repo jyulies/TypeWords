@@ -156,10 +156,40 @@ function onMouseEnter() {
   _nextTick(showWord)
 }
 
-// ============ 笔记 ============
+// ============ 笔记 & AI 助记 ============
 
 let editingNote = $ref(false)
 let noteInputValue = $ref('')
+let aiLoading = $ref(false)
+
+async function generateAiMnemonic() {
+  if (aiLoading || !props.word?.word) return
+  aiLoading = true
+  try {
+    const transText = (props.word.trans || []).map(t => `${t.pos}${t.cn}`).join('；')
+    const res = await fetch('/api/ai-mnemonic', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        word: props.word.word,
+        lang: store.sdict?.language || 'en',
+        kana: props.word.phonetic0 || '',
+        trans: transText,
+      }),
+    })
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok || !data.mnemonic) {
+      throw new Error(data.error || `HTTP ${res.status}`)
+    }
+    store.noteData[props.word.word] = data.mnemonic
+    editingNote = false
+    Toast.success('AI 助记已生成并保存到笔记')
+  } catch (e: any) {
+    Toast.error(`AI 助记生成失败：${e?.message || '请稍后重试'}`)
+  } finally {
+    aiLoading = false
+  }
+}
 
 function editNote() {
   editingNote = !editingNote
@@ -378,6 +408,13 @@ useEvents([
         </BaseIcon>
         <BaseIcon @click="editNote" :title="editingNote ? '完成编辑笔记' : '编辑笔记'">
           <IconFluentClipboardTextEdit20Regular />
+        </BaseIcon>
+        <BaseIcon
+          @click="generateAiMnemonic"
+          :title="aiLoading ? 'AI 助记生成中...' : 'AI 一键助记（自动保存到笔记）'"
+          :class="aiLoading && 'opacity-60 pointer-events-none'"
+        >
+          <IconFluentSparkle20Regular :class="aiLoading && 'animate-spin'" />
         </BaseIcon>
         <BaseIcon
           @click="collect"

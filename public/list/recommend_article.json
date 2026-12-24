@@ -1,5 +1,55 @@
 [
   {
+    "id": 3001,
+    "enName": "tech-ai-essays",
+    "name": "科技与 AI 思想短文精选",
+    "description": "8 篇关于软件工程之美、AI 协作、系统思维与开源精神的精炼英文随笔，适合逐句跟打练语感。",
+    "categoryId": 4,
+    "url": "Tech_AI_Essays.json",
+    "length": 8,
+    "language": "en",
+    "translateLanguage": "zh_CN",
+    "version": 1,
+    "type": "article",
+    "isDefault": false,
+    "recommended": true,
+    "userId": "00000000-0000-0000-0000-000000000001",
+    "createdAt": "2026-12-24 19:05:00",
+    "updatedAt": "2026-12-24 19:05:00",
+    "cover": null,
+    "hidden": false,
+    "category": "文章学习",
+    "tags": [
+      "科技随笔",
+      "AI前沿"
+    ]
+  },
+  {
+    "id": 3002,
+    "enName": "mindful-growth-essays",
+    "name": "反内卷与认知成长精选",
+    "description": "8 篇关于深度专注、微习惯复利、数字极简与松弛感生活的双语美文，配霞鹜文楷阅读体验极佳。",
+    "categoryId": 4,
+    "url": "Mindful_Growth_Essays.json",
+    "length": 8,
+    "language": "en",
+    "translateLanguage": "zh_CN",
+    "version": 1,
+    "type": "article",
+    "isDefault": false,
+    "recommended": true,
+    "userId": "00000000-0000-0000-0000-000000000001",
+    "createdAt": "2026-12-24 19:05:00",
+    "updatedAt": "2026-12-24 19:05:00",
+    "cover": null,
+    "hidden": false,
+    "category": "文章学习",
+    "tags": [
+      "认知成长",
+      "反内卷"
+    ]
+  },
+  {
     "id": 246,
     "enName": "nce1",
     "name": "新概念英语1",
@@ -16,9 +66,11 @@
     "userId": "00000000-0000-0000-0000-000000000001",
     "createdAt": "2026-05-12 02:04:50.831091",
     "updatedAt": "2026-06-03 15:27:15.113708",
-    "cover": "\/imgs\/covers\/nce-1.png",
+    "cover": "/imgs/covers/nce-1.png",
     "hidden": false,
     "category": "文章学习",
-    "tags": ["新概念英语"]
+    "tags": [
+      "新概念英语"
+    ]
   }
 ]

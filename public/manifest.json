@@ -1,0 +1,23 @@
+{
+  "name": "Type Words",
+  "short_name": "TypeWords",
+  "description": "专注沉浸的英语与日语打字背词工具",
+  "start_url": "/words",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1c1b18",
+  "theme_color": "#1c1b18",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}

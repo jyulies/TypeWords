@@ -59,11 +59,19 @@ export default defineNuxtConfig({
         lang: 'zh-CN',
       },
       link: [
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/icon.svg' },
+        { rel: 'alternate icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'manifest', href: '/manifest.json' },
         {
           rel: 'stylesheet',
           href: 'https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css',
         },
+      ],
+      meta: [
+        { name: 'theme-color', content: '#1c1b18' },
+        { name: 'apple-mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
+        { name: 'apple-mobile-web-app-title', content: 'TypeWords' },
       ],
     },
   },
@@ -174,6 +182,10 @@ export default defineNuxtConfig({
     devProxy: {
       '/baidu': {
         target: 'https://api.fanyi.baidu.com/api/trans/vip/translate',
+        changeOrigin: true,
+      },
+      '/api/ai-mnemonic': {
+        target: 'https://type.203401.xyz:8443/api/ai-mnemonic',
         changeOrigin: true,
       },
     },

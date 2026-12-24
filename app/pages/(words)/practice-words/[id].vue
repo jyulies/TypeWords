@@ -586,14 +586,16 @@ useEvents([
     <template v-slot:panel>
       <Panel>
         <template v-slot:title>
-          <div class="center gap-1">
-            <span>{{ store.sdict.name }}</span>
+          <div class="flex items-center gap-1.5 whitespace-nowrap overflow-hidden">
+            <span class="truncate">{{ store.sdict.name }}</span>
 
             <GroupList
+              class="shrink-0 whitespace-nowrap"
               @click="jumpToGroup"
               v-if="taskWords.new.length && settingStore.wordPracticeMode !== WordPracticeMode.Shuffle"
             />
             <BaseIcon
+              class="shrink-0"
               v-if="taskWords.new.length"
               @click="continueStudy"
               :title="`下一组(${settingStore.shortcutKeyMap[ShortcutKey.NextChapter]})`"
@@ -601,7 +603,7 @@ useEvents([
               <IconFluentArrowRight16Regular class="arrow" width="22" />
             </BaseIcon>
 
-            <BaseIcon @click="randomWrite" :title="`随机默写(${settingStore.shortcutKeyMap[ShortcutKey.RandomWrite]})`">
+            <BaseIcon class="shrink-0" @click="randomWrite" :title="`随机默写(${settingStore.shortcutKeyMap[ShortcutKey.RandomWrite]})`">
               <IconFluentArrowShuffle16Regular class="arrow" width="22" />
             </BaseIcon>
           </div>
