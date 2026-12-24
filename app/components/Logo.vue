@@ -10,11 +10,7 @@ const darkLogoSrc = withAppBaseURL('/imgs/logo/logo-text-black.png')
 const lightLogoSrc = withAppBaseURL('/imgs/logo/logo-text-white.png')
 
 function goHome() {
-  if (IS_DEV) {
-    router.push('/')
-  } else {
-    location.href = window.atob('aHR0cHM6Ly90eXBld29yZHMuY2M=')
-  }
+  router.push('/words')
 }
 </script>
 

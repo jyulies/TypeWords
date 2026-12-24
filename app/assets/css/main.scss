@@ -2,18 +2,18 @@
 @use 'shepherd.css';
 
 :root {
-  --color-reverse-white: white;
-  --color-reverse-black: black;
-  --bg-history: white;
-  --color-item-border: rgb(226, 226, 226);
+  --color-reverse-white: #faf7f0;
+  --color-reverse-black: #2d2a25;
+  --bg-history: #faf7f0;
+  --color-item-border: #ded6c6;
 
-  --color-tooltip-bg: white;
-  --color-font-2: rgb(46, 46, 46);
-  --color-font-3: rgb(102, 116, 135);
-  --color-font-active-1: white;
-  --color-scrollbar: #c1c1c1;
+  --color-tooltip-bg: #faf7f0;
+  --color-font-2: #4a453d;
+  --color-font-3: #787166;
+  --color-font-active-1: #faf7f0;
+  --color-scrollbar: #c9c0ae;
 
-  --color-sub-gray: #c0bfbf;
+  --color-sub-gray: #cfc7b8;
   --aside-width: 4.5rem;
 
   --article-width: 50vw;
@@ -30,13 +30,13 @@
   --word-panel-margin-left: calc(50vw + var(--aside-width) / 2 + var(--toolbar-width) / 2 + 1rem);
   --anim-time: 0.5s;
 
-  --color-input-color: black;
-  --color-input-bg: white;
-  --color-input-border: #bfbfbf;
-  --color-input-icon: #d3d4d7;
+  --color-input-color: #2d2a25;
+  --color-input-bg: #fcfaf5;
+  --color-input-border: #cfc6b5;
+  --color-input-icon: #b5ab99;
 
-  --color-textarea-bg: white;
-  --color-article: black;
+  --color-textarea-bg: #fcfaf5;
+  --color-article: #2d2a25;
 
 
   --font-family: 'LXGW WenKai Screen', 'LXGW WenKai', -apple-system, sans-serif;
@@ -44,85 +44,89 @@
   --en-article-family: 'LXGW WenKai Screen', 'LXGW WenKai', Georgia, serif;
   --zh-article-family: 'LXGW WenKai Screen', 'LXGW WenKai', 'Songti SC', 'SimSun', serif;
 
-  --color-primary: #e6e8eb;
-  --color-primary2: white;
-  --color-second: rgb(247, 247, 247);
-  --color-third: rgb(228, 230, 232);
-  --color-fourth: rgb(218, 220, 222);
-  --color-fifth: rgb(253, 246, 236);
+  --color-primary: #f2eee6;
+  --color-primary2: #faf7f0;
+  --color-second: #ebe5d9;
+  --color-third: #e2dacb;
+  --color-fourth: #d8cebc;
+  --color-fifth: #f7ebd7;
 
   //--color-card-active: #FED7AA;
-  --color-card-active: rgb(253, 246, 236);
-  --color-sub-text: gray;
-  --color-main-text: rgb(91, 91, 91);
-  --color-select-bg: rgb(12, 140, 233);
+  --color-card-active: #f4e6ce;
+  --color-sub-text: #7c756a;
+  --color-main-text: #3a3630;
+  --color-select-bg: #2c6e75;
 
-  --color-progress-bar: #d1d5df;
+  --color-progress-bar: #d7cfc0;
 
-  --color-label-bg: whitesmoke;
-  --color-link: #2563eb;
+  --color-label-bg: #f0ebe1;
+  --color-link: #2c6e75;
 
-  --color-card-bg: white;
+  --color-card-bg: #faf7f0;
 
-  --bg-card-primary: white;
-  --bg-card-secend: rgb(247, 247, 247);
+  --bg-card-primary: #faf7f0;
+  --bg-card-secend: #f2eee6;
 
-  --bg-book: rgb(226 232 240);
+  --bg-book: #e5ded0;
 
-  --color-line: rgb(226, 226, 226);
+  --color-line: #ded6c6;
 
-  --color-translate-main: black;
-  --color-translate-second: #818181;
+  --color-translate-main: #2d2a25;
+  --color-translate-second: #7a7368;
 
   --book-width: 9.6rem;
-  --book-border: rgb(225, 217, 217);
+  --book-border: #d5cbb8;
 }
 
 html.dark {
-  --color-reverse-white: black;
-  --color-reverse-black: white;
+  --color-reverse-white: #1c1b18;
+  --color-reverse-black: #ebe6dc;
 
-  --color-primary: #202124;
-  --color-second: #292a2d;
-  --color-third: #35373a;
-  --color-fourth: rgb(70, 70, 70);
-  --color-fifth: rgb(84, 84, 84);
+  --color-primary: #1c1b18;
+  --color-second: #25231f;
+  --color-third: #302d28;
+  --color-fourth: #3e3a33;
+  --color-fifth: #4a4337;
 
-  --color-card-active: rgb(84, 84, 84);
-  --color-sub-text: #b8b8b8;
-  --color-main-text: rgba(249, 250, 251, 0.8);
-  --color-select-bg: rgb(147, 173, 227);
+  --color-card-active: #3f392e;
+  --color-sub-text: #a9a295;
+  --color-main-text: #e6e1d6;
+  --color-select-bg: #5a9da6;
+  --color-link: #6db3bc;
 
-  --bg-history: rgb(43, 45, 48);
-  --color-item-border: rgb(41, 41, 41);
+  --bg-history: #282520;
+  --color-item-border: #332f29;
 
-  --color-tooltip-bg: #35373a;
-  --color-font-2: rgba(255, 255, 255, 0.5);
-  --color-font-3: rgba(255, 255, 255, 0.3);
+  --color-tooltip-bg: #302d28;
+  --color-font-2: rgba(235, 230, 220, 0.65);
+  --color-font-3: rgba(235, 230, 220, 0.38);
 
-  --color-sub-gray: #383737;
-  --color-scrollbar: rgb(92, 93, 94);
+  --color-sub-gray: #3a362f;
+  --color-scrollbar: #565147;
 
-  --color-input-color: white;
+  --color-input-color: #ebe6dc;
   --color-input-bg: var(--color-third);
+  --color-input-border: #4a443b;
 
-  --color-textarea-bg: rgb(43, 45, 48);
-  --color-article: white;
+  --color-textarea-bg: #25231f;
+  --color-article: #ebe6dc;
 
-  --color-progress-bar: rgb(73, 77, 82) !important;
+  --color-progress-bar: #49443b !important;
 
-  --color-label-bg: rgb(10, 10, 10);
+  --color-label-bg: #151412;
 
   --color-card-bg: var(--color-second);
   --color-primary2: var(--color-second);
 
-  --bg-card-primary: rgb(30, 31, 34);
-  --bg-card-secend: rgb(43, 45, 48);
+  --bg-card-primary: #22201c;
+  --bg-card-secend: #2b2823;
 
-  --bg-book: #35373a;
+  --bg-book: #322f29;
 
-  --color-line: rgb(66, 66, 66);
+  --color-line: #3a362f;
   --book-border: var(--bg-book);
+  --color-translate-main: #ebe6dc;
+  --color-translate-second: #9e978a;
 }
 
 @media (max-width: 1706px) {
