@@ -40,7 +40,24 @@ defineProps<{
   transition: all var(--anim-time);
   padding-bottom: 8.5rem;
   box-sizing: border-box;
-  scrollbar-width: thin;
+
+  &::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 999px;
+    transition: background 0.2s ease;
+  }
+
+  &:hover::-webkit-scrollbar-thumb {
+    background: var(--color-scrollbar);
+  }
 }
 
 .footer-hide {

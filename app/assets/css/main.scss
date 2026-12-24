@@ -261,18 +261,17 @@ a {
 
 @supports selector(::-webkit-scrollbar) {
   ::-webkit-scrollbar {
-    width: 0.5rem;
-    height: 0.6rem;
+    width: 5px;
+    height: 5px;
   }
 
   ::-webkit-scrollbar-track {
     background: transparent;
-    border-radius: 0.1rem;
   }
 
   ::-webkit-scrollbar-thumb {
     background: var(--color-scrollbar);
-    border-radius: 0.6rem;
+    border-radius: 999px;
   }
 }
 
