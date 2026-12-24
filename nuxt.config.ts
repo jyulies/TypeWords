@@ -99,8 +99,8 @@ export default defineNuxtConfig({
   // i18n 配置
   i18n: {
     locales: [
-      { code: 'en', language: 'en-US', file: 'en.json', name: 'English' },
       { code: 'zh', language: 'zh-CN', file: 'zh.json', name: '中文' },
+      { code: 'en', language: 'en-US', file: 'en.json', name: 'English' },
       { code: 'es', language: 'es-ES', file: 'es.json', name: 'Español' },
       { code: 'fr', language: 'fr-FR', file: 'fr.json', name: 'Français' },
       { code: 'pt', language: 'pt-BR', file: 'pt.json', name: 'Português' },
@@ -115,6 +115,7 @@ export default defineNuxtConfig({
       { code: 'tw', language: 'zh-TW', file: 'tw.json', name: '繁體中文' },
     ],
     defaultLocale: 'zh',
+    detectBrowserLanguage: false,
     // langDir:'app/i18n/',
     strategy: 'no_prefix',
   },
