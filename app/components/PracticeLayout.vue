@@ -61,19 +61,28 @@ defineProps<{
     height: 100vh;
     z-index: 1000;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem;
+    align-items: stretch;
+    justify-content: flex-end;
+    padding: 0.8rem;
     box-sizing: border-box;
 
     // 当面板未显示时，禁用指针事件
     pointer-events: none;
 
-    // 只有当面板显示时才添加背景蒙版并启用指针事件
+    // 只有当面板显示时才添加轻量背景蒙版并启用指针事件
     &.has-panel {
-      background: rgba(0, 0, 0, 0.5);
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(2px);
       pointer-events: auto;
     }
+  }
+}
+
+@media (max-width: 768px) {
+  .panel-wrap {
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
   }
 }
 
