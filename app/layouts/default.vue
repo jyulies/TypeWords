@@ -19,19 +19,34 @@ const { toggleTheme, getTheme, setTheme } = useTheme()
 const runtimeStore = useRuntimeStore()
 const settingStore = useSettingStore()
 let expand = $ref(false)
+let hoverTimer: ReturnType<typeof setTimeout> | null = null
 const init = useInit()
 
-function toggleExpand(n: boolean) {
-  expand = n
-  document.documentElement.style.setProperty('--aside-width', n ? '14rem' : '4.5rem')
+function syncAsideWidth() {
+  document.documentElement.style.setProperty('--aside-width', settingStore.sideExpand ? '14rem' : '0px')
+}
+
+function togglePin() {
+  settingStore.sideExpand = !settingStore.sideExpand
+  expand = settingStore.sideExpand
+  syncAsideWidth()
 }
 
 watch(
   () => settingStore.load,
   n => {
     if (!n) return
-    toggleExpand(settingStore.sideExpand)
+    expand = settingStore.sideExpand
+    syncAsideWidth()
     setTheme(settingStore.theme)
+  }
+)
+
+watch(
+  () => settingStore.sideExpand,
+  n => {
+    expand = n
+    syncAsideWidth()
   }
 )
 
@@ -51,28 +66,60 @@ const showIcon = $computed(() => {
 
 onMounted(() => {
   init()
+  expand = settingStore.sideExpand
+  syncAsideWidth()
 })
 
 function onMouseEnter() {
-  !settingStore.sideExpand && toggleExpand(true)
+  if (hoverTimer) {
+    clearTimeout(hoverTimer)
+    hoverTimer = null
+  }
+  if (!settingStore.sideExpand) {
+    expand = true
+  }
 }
 
 function onMouseLeave() {
-  !settingStore.sideExpand && toggleExpand(false)
+  if (!settingStore.sideExpand) {
+    hoverTimer = setTimeout(() => {
+      expand = false
+    }, 180)
+  }
 }
 </script>
 
 <template>
   <div class="layout anim">
     <!--    第一个aside 占位用-->
-    <div class="aside space"></div>
-    <div class="aside fixed" :class="!expand && 'hidden-span'" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
+    <div class="aside space" :class="!settingStore.sideExpand && 'collapsed'"></div>
+
+    <!-- 左侧边缘动态呼出感应区（取消固定且未展开时生效） -->
+    <div
+      v-show="!settingStore.sideExpand && !expand"
+      class="aside-trigger"
+      title="移入展开侧边栏"
+      @mouseenter="onMouseEnter"
+    >
+      <div class="aside-trigger-pill"></div>
+    </div>
+
+    <div
+      class="aside fixed"
+      :class="{
+        'auto-hide': !settingStore.sideExpand,
+        'is-open': settingStore.sideExpand || expand,
+      }"
+      @mouseenter="onMouseEnter"
+      @mouseleave="onMouseLeave"
+    >
       <div class="top p-4">
-        <div v-if="expand" class="flex justify-between">
+        <div class="flex justify-between items-center mb-1">
           <Logo />
           <BaseIcon
             class="transform-scale-80 border border-1 border-solid border-gray"
-            @click="settingStore.sideExpand = !settingStore.sideExpand"
+            :title="settingStore.sideExpand ? '取消固定（开启动态隐藏）' : '固定侧边栏'"
+            @click="togglePin"
           >
             <IconFluentPin24Filled
               v-if="settingStore.sideExpand"
@@ -186,19 +233,44 @@ function onMouseLeave() {
   flex-direction: column;
   justify-content: space-between;
   box-shadow: rgb(0 0 0 / 3%) 0px 0px 12px 0px;
-  width: var(--aside-width);
-  transition: all 0.3s;
-  z-index: 2;
+  width: 14rem;
+  flex-shrink: 0;
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.26s ease;
+  z-index: 50;
   overflow: hidden;
 
-  &.hidden-span {
-    span {
-      opacity: 0;
+  &.space {
+    background: transparent;
+    box-shadow: none;
+    z-index: 0;
+    pointer-events: none;
+
+    &.collapsed {
+      width: 0;
     }
   }
+
+  &.fixed {
+    left: 0;
+    top: 0;
+
+    &.auto-hide {
+      transform: translateX(-100%);
+      box-shadow: none;
+
+      &.is-open {
+        transform: translateX(0);
+        box-shadow: 6px 0 24px rgba(0, 0, 0, 0.22);
+      }
+    }
+  }
+
   .row {
     @apply cp rounded-md text p-2 my-2 flex items-center gap-2 relative shrink-0 hover:bg-fourth;
-    transition: all 0.5s;
+    transition: all 0.25s;
     color: var(--color-main-text);
 
     &.router-link-active {
@@ -211,6 +283,44 @@ function onMouseLeave() {
     span {
       @apply shrink-0;
     }
+  }
+}
+
+.aside-trigger {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 100vh;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 3px;
+  cursor: pointer;
+
+  .aside-trigger-pill {
+    width: 3px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--color-scrollbar);
+    opacity: 0.45;
+    transition:
+      opacity 0.2s ease,
+      height 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  &:hover .aside-trigger-pill {
+    opacity: 0.95;
+    height: 64px;
+    background: var(--color-link);
+  }
+}
+
+@media (max-width: 768px) {
+  .aside-trigger {
+    display: none;
   }
 }
 
