@@ -57,6 +57,19 @@ function goBack() {
     router.push('/words')
   }
 }
+
+function onBackdropClick(e: MouseEvent) {
+  const target = e.target as HTMLElement | null
+  if (!target) return
+  if (target.closest('.setting, .dialog, .modal, .mask, .el-overlay')) return
+  goBack()
+}
+
+useEventListener('keydown', (e: KeyboardEvent) => {
+  if (e.key === 'Escape' && !editShortcutKey) {
+    goBack()
+  }
+})
 const { t } = useI18n()
 let title = APP_NAME + t('setting_page_title_suffix')
 useSeoMeta({
@@ -577,17 +590,10 @@ function disable360() {
 </script>
 
 <template>
-  <BasePage>
-    <div class="setting text-md card flex flex-col" style="height: calc(100vh - 3rem)">
-      <div class="relative flex items-center justify-center mb-2">
-        <BaseButton size="small" type="info" class="absolute left-0" @click="goBack">
-          <div class="flex items-center gap-1">
-            <IconFluentArrowLeft20Regular />
-            <span>返回</span>
-          </div>
-        </BaseButton>
-        <div class="page-title text-align-center !mb-0">{{ $t('setting') }}</div>
-      </div>
+  <div class="w-full min-h-screen cursor-pointer" @click="onBackdropClick">
+    <BasePage>
+      <div class="setting text-md card flex flex-col cursor-default" style="height: calc(100vh - 3rem)" @click.stop>
+        <div class="page-title text-align-center">{{ $t('setting') }}</div>
       <div class="flex flex-1 overflow-hidden gap-4">
         <div class="left">
           <div class="tabs">
@@ -789,6 +795,7 @@ function disable360() {
       </div>
     </div>
   </BasePage>
+  </div>
 
   <BackupGateDialog v-model="showBackupGate">
     <template v-slot="{ disabled }">
