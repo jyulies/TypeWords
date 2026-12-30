@@ -342,12 +342,14 @@ export function splitCNArticle2(text: string): string {
 }
 
 export function usePlaySentenceAudio() {
-  const playWordAudio = usePlayWordAudio()
+  const settingStore = useSettingStore()
+  const ttsPlayAudio = useTTsPlayAudio()
   let timer = 0
   let onEndCb = null
 
   function playSentenceAudio(sentence: Sentence, ref?: HTMLAudioElement, onEnd?: () => void) {
-    if (sentence.audioPosition?.length && ref && ref.src) {
+    const hasPos = sentence.audioPosition?.length && (sentence.audioPosition[0] > 0 || sentence.audioPosition[1] > 0)
+    if (hasPos && ref && ref.src) {
       if (onEndCb) {
         onEndCb()
         onEndCb = null
@@ -377,7 +379,12 @@ export function usePlaySentenceAudio() {
         ref.onended = onEndCb
       }
     } else {
-      playWordAudio(sentence.text, false, onEnd)
+      ttsPlayAudio(sentence.text, {
+        rate: settingStore.articleSoundSpeed,
+        volume: settingStore.articleSoundVolume / 100,
+        lang: 'en-US',
+        onEnd,
+      })
     }
   }
 

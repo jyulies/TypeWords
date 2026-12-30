@@ -1,9 +1,60 @@
 <script setup lang="ts">
 import type { Article } from '@/core/types'
-import { ref, watch } from 'vue'
+import { onUnmounted, ref, watch } from 'vue'
 import { get } from 'idb-keyval'
-import { Audio } from '@/base'
+import { Audio, BaseButton } from '@/base'
 import { ENV, LOCAL_FILE_KEY } from '@/core/config/env.ts'
+import { useSettingStore } from '@/core/stores/setting'
+
+const settingStore = useSettingStore()
+let ttsSpeaking = $ref(false)
+
+function stopTts() {
+  if (typeof speechSynthesis !== 'undefined') {
+    speechSynthesis.cancel()
+  }
+  ttsSpeaking = false
+}
+
+function toggleTtsRead() {
+  if (typeof speechSynthesis === 'undefined') return
+  if (ttsSpeaking) {
+    stopTts()
+    return
+  }
+  const fullText = [props.article?.title, props.article?.text].filter(Boolean).join('. ')
+  if (!fullText.trim()) return
+  speechSynthesis.cancel()
+  const utter = new SpeechSynthesisUtterance(fullText)
+  utter.lang = 'en-US'
+  utter.rate = settingStore.articleSoundSpeed || 1
+  utter.volume = (settingStore.articleSoundVolume ?? 100) / 100
+  const voices = speechSynthesis.getVoices()
+  const enVoice =
+    voices.find(v => v.lang === 'en-US' && (v.name.includes('Natural') || v.name.includes('Emma') || v.name.includes('Google'))) ||
+    voices.find(v => v.lang?.startsWith('en'))
+  if (enVoice) utter.voice = enVoice
+  utter.onend = () => {
+    ttsSpeaking = false
+    emit('ended')
+  }
+  utter.onerror = () => {
+    ttsSpeaking = false
+  }
+  ttsSpeaking = true
+  speechSynthesis.speak(utter)
+}
+
+watch(
+  () => props.article?.id,
+  () => {
+    stopTts()
+  }
+)
+
+onUnmounted(() => {
+  stopTts()
+})
 
 const props = defineProps<{
   article: Article
@@ -129,4 +180,13 @@ defineExpose(
     @update-volume="handleVolumeUpdate"
     @update-speed="handleSpeedUpdate"
   />
+  <div v-else class="flex items-center gap-2">
+    <BaseButton size="small" type="info" @click="toggleTtsRead">
+      <div class="flex items-center gap-1.5">
+        <IconFluentPause20Regular v-if="ttsSpeaking" />
+        <IconClarityVolumeUpLine v-else />
+        <span>{{ ttsSpeaking ? '停止朗读' : '朗读全文' }}</span>
+      </div>
+    </BaseButton>
+  </div>
 </template>

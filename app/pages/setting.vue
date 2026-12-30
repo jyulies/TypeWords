@@ -32,7 +32,7 @@ import { Supabase } from '@/core/utils/supabase.ts'
 import BackupGateDialog from '@/components/dialog/BackupGateDialog.vue'
 
 import { createClient } from '@supabase/supabase-js'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import type { BackupData, Snapshot } from '@/core'
 
 const Dialog = defineAsyncComponent(() => import('@/base/dialog/Dialog.vue'))
@@ -48,6 +48,15 @@ type HistoryBackupMeta = HistoryBackupIndexItem & {
 }
 
 let route = useRoute()
+const router = useRouter()
+
+function goBack() {
+  if (typeof window !== 'undefined' && window.history.length > 1) {
+    router.back()
+  } else {
+    router.push('/words')
+  }
+}
 const { t } = useI18n()
 let title = APP_NAME + t('setting_page_title_suffix')
 useSeoMeta({
@@ -570,7 +579,15 @@ function disable360() {
 <template>
   <BasePage>
     <div class="setting text-md card flex flex-col" style="height: calc(100vh - 3rem)">
-      <div class="page-title text-align-center">{{ $t('setting') }}</div>
+      <div class="relative flex items-center justify-center mb-2">
+        <BaseButton size="small" type="info" class="absolute left-0" @click="goBack">
+          <div class="flex items-center gap-1">
+            <IconFluentArrowLeft20Regular />
+            <span>返回</span>
+          </div>
+        </BaseButton>
+        <div class="page-title text-align-center !mb-0">{{ $t('setting') }}</div>
+      </div>
       <div class="flex flex-1 overflow-hidden gap-4">
         <div class="left">
           <div class="tabs">

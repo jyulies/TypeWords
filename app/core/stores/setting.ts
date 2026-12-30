@@ -92,7 +92,7 @@ export const getDefaultSettingState = (): SettingState => ({
   autoAddRandomReviewWhenNoDue: true,
 
   articleSound: true,
-  articleAutoPlayNext: false,
+  articleAutoPlayNext: true,
   articleSoundVolume: 100,
   articleSoundSpeed: 1,
 

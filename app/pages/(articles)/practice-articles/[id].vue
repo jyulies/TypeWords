@@ -298,6 +298,18 @@ async function complete() {
   //重置
   statStore.wrong = 0
   statStore.startDate = Date.now()
+
+  // 开启自动切换下一篇时，延迟 1.2 秒自动翻页
+  if (settingStore.articleAutoPlayNext) {
+    if (store.sbook.lastLearnIndex < articleData.list.length - 1) {
+      Toast.success('本篇已完成，即将自动切换下一篇')
+      setTimeout(() => {
+        next()
+      }, 1200)
+    } else {
+      Toast.success('本册全部文章已完成！')
+    }
+  }
 }
 
 function getCurrentPractice() {
