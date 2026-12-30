@@ -141,18 +141,29 @@ watch(
   }
 )
 
+function getScrollContainer(): HTMLElement | null {
+  return typeof document !== 'undefined' ? document.getElementById('PracticeArea') : null
+}
+
+function scrollPracticeTo(top: number, behavior: ScrollBehavior = 'smooth') {
+  const el = getScrollContainer()
+  if (el) {
+    el.scrollTo({ top: Math.max(0, top), behavior })
+  } else if (typeof window !== 'undefined') {
+    window.scrollTo({ top: Math.max(0, top), behavior })
+  }
+}
+
 watch(
   () => isEnd,
   n => {
     if (n) {
       _nextTick(() => {
-        window.scrollTo({
-          top: document.documentElement.scrollHeight,
-          behavior: 'smooth',
-        })
+        const el = getScrollContainer()
+        scrollPracticeTo(el ? el.scrollHeight : document.documentElement.scrollHeight, 'smooth')
       })
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      scrollPracticeTo(0, 'smooth')
     }
   }
 )
@@ -181,7 +192,7 @@ async function init() {
         })
       })
     })
-    window.scrollTo({ top: 0 })
+    scrollPracticeTo(0, 'auto')
   }
   _nextTick(() => {
     emit('play', { sentence: props.article.sections[sectionIndex][sentenceIndex], handle: false })
@@ -205,22 +216,22 @@ function checkCursorPosition(a = sectionIndex, b = sentenceIndex, c = wordIndex)
         // 获取 articleWrapper 的位置
         const articleRect = articleWrapperRef.getBoundingClientRect()
         const endRect = end.getBoundingClientRect()
-        // 判断元素是否在视口内
-        const isInViewport = endRect.top >= 0 && endRect.top <= window.innerHeight
+        const el = getScrollContainer()
+        const containerTop = el ? el.getBoundingClientRect().top : 0
+        const containerHeight = el ? el.clientHeight : window.innerHeight
+        const currentScrollTop = el ? el.scrollTop : document.documentElement.scrollTop
+        const relativeY = endRect.top - containerTop
+
+        // 判断元素是否在可见安全区内（避开底部工具栏）
+        const isInViewport = relativeY >= 0 && relativeY <= containerHeight
         if (isInViewport) {
-          // 如果在视口内且位置大于屏幕的0.7高度，就滚动屏幕的1/3
-          if (endRect.y > window.innerHeight * 0.7) {
-            window.scrollTo({
-              top: document.documentElement.scrollTop + window.innerHeight * 0.3,
-              behavior: 'smooth',
-            })
+          // 到达容器 58% 高度以下时，平滑上滚 30% 高度，保持打字行在视线黄金区
+          if (relativeY > containerHeight * 0.58) {
+            scrollPracticeTo(currentScrollTop + containerHeight * 0.3, 'smooth')
           }
         } else {
-          // 如果不在视口内，滚动到屏幕中间
-          window.scrollTo({
-            top: document.documentElement.scrollTop + endRect.top - window.innerHeight / 2,
-            behavior: 'smooth',
-          })
+          // 不在视口内时，平滑滚回容器 40% 高度处
+          scrollPracticeTo(currentScrollTop + relativeY - containerHeight * 0.4, 'smooth')
         }
         // 计算相对位置
         cursor = {
